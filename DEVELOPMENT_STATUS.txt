@@ -1,0 +1,147 @@
+
+# Order Alert - Development Status
+
+## 2025-08-09
+
+Existing Features (before this update)
+- Dashboard with statistics cards, recent orders table, and orders chart
+- Orders views with filtering, search (debounced), pagination (Load More), selection and bulk resend
+- Edit Message modal with AI generation and AI reply suggestion (Gemini; optional via API_KEY)
+- Message Templates CRUD with variable insertion
+- Webhooks CRUD including variable selection, AI-generated message template, and test action
+- Webhooks events panel with live polling, ping and config endpoints (server)
+- WhatsApp integration UI (status, QR polling, send test message) backed by minimal Express/Baileys server
+- Logs modal with filtering and optional AI analysis
+- Tracking modal showing shipment timeline and manual refresh logic
+- Dark mode support and responsive layout
+
+New Features and Enhancements (this update)
+- Fixed critical server bug: removed duplicate/garbled Express route handler block for Shopify webhooks to prevent runtime syntax errors
+- Consolidated payload viewer: unified to a single PayloadModal and wired WebhooksView to use it
+- Accessibility upgrades for modal components: focus management, Escape-to-close, and backdrop behavior
+- Payload modal enhancement: Copy-to-clipboard button for JSON payload
+- Chart robustness: guard for document access to avoid SSR/build-time crashes
+- Hardened WhatsApp client API: basic status/QR error handling (throws on non-OK), clearer failures in UI
+- Implemented missing placeholder views for Customers, Login, and Settings to avoid import/runtime errors
+
+Verification Hooks (basic)
+- Server
+  1) Start server (see README). Hit GET /webhooks/shopify/ping and /config; expect 200 JSON.
+  2) POST any JSON to /webhooks/shopify with header X-Shopify-Topic: test/topic; expect 200 OK and event appears in UI after 5s.
+- Webhooks payload modal
+  1) In Webhooks page, open any event payload, click Copy, paste into a text editor; expect identical JSON, Esc/Close closes modal.
+- Modals accessibility
+  1) Open Edit Message, press Esc; modal closes. On open, the Close button is focused.
+- Chart
+  1) Load Dashboard; chart renders in both light and dark themes without console errors.
+- WhatsApp client API
+  1) If server is down, WhatsApp view fetches will fail silently; no crashes. With server up, status/qr load normally.
+- Placeholder views
+  1) Navigate to Customers/Settings/Login where used; components render without runtime errors.
+
+Notes
+- AI features require API_KEY environment variable for @google/genai; without it, graceful fallbacks are used.
+
+---
+User-provided content (appended)
+
+ction 1: Improvement List (ranked)
+1. Fix critical server bug in webhook routes (High)
+•  Removed a duplicate/garbled Express route handler block that caused syntax/runtime errors in the Shopify webhooks server.
+2. Consolidate payload viewer modals (High)
+•  Standardized on a single PayloadModal and updated WebhooksView to use it, eliminating the duplicate PayloadModal2 component usage.
+3. Modal accessibility and UX improvements (High)
+•  Added focus management (auto-focus Close), Escape-to-close, and backdrop handling to all Modals for better keyboard/screen reader usability.
+4. Add Copy-to-clipboard in PayloadModal (Medium)
+•  One-click JSON copy for webhook payloads to aid debugging and support.
+5. Chart SSR safety (Medium)
+•  Guarded document access in OrderChart to prevent crashes during SSR/build or non-DOM contexts.
+6. Harden WhatsApp client API calls (Medium)
+•  getStatus/getQR now throw on non-OK status, improving error visibility and resilience.
+7. Provide Customers placeholder view (Low)
+•  Implemented components/CustomersView.tsx to avoid runtime imports breaking.
+8. Provide Login placeholder view (Low)
+•  Implemented components/Login.tsx for the same reason.
+9. Provide Settings placeholder view (Low)
+•  Implemented components/SettingsView.tsx for the same reason.
+10. Development log updates (Low)
+•  Brought DEVELOPMENT_STATUS.txt up to date with current features, enhancements, and verification hooks.
+
+{
+  "execution_context": {
+    "directory_state": {
+      "pwd": "C:\\Users\\Kalyar Traders\\Downloads\\shopify-webhook-dashboard",
+      "home": "C:\\Users\\Kalyar Traders"
+    },
+    "operating_system": {
+      "platform": "Windows"
+    },
+    "current_time": "2025-08-09T09:34:04Z",
+    "shell": {
+      "name": "pwsh",
+      "version": "5.1.26100.4652"
+    }
+  }
+}
+
+---
+User-provided content (appended)
+
+{
+  "execution_context": {
+    "directory_state": {
+      "pwd": "C:\\Users\\Kalyar Traders\\Downloads\\shopify-webhook-dashboard",
+      "home": "C:\\Users\\Kalyar Traders"
+    },
+    "operating_system": {
+      "platform": "Windows"
+    },
+    "current_time": "2025-08-09T09:52:22Z",
+    "shell": {
+      "name": "pwsh",
+      "version": "5.1.26100.4652"
+    }
+  }
+}
+
+---
+User-provided content (appended)
+
+Section 1: Improvement List (ranked)
+1. Fix critical server bug in webhook routes (High)
+•  Removed a duplicate/garbled Express route handler block that caused syntax/runtime errors in the Shopify webhooks server.
+2. Consolidate payload viewer modals (High)
+•  Standardized on a single PayloadModal and updated WebhooksView to use it, eliminating the duplicate PayloadModal2 component usage.
+3. Modal accessibility and UX improvements (High)
+•  Added focus management (auto-focus Close), Escape-to-close, and backdrop handling to all Modals for better keyboard/screen reader usability.
+4. Add Copy-to-clipboard in PayloadModal (Medium)
+•  One-click JSON copy for webhook payloads to aid debugging and support.
+5. Chart SSR safety (Medium)
+•  Guarded document access in OrderChart to prevent crashes during SSR/build or non-DOM contexts.
+6. Harden WhatsApp client API calls (Medium)
+•  getStatus/getQR now throw on non-OK status, improving error visibility and resilience.
+7. Provide Customers placeholder view (Low)
+•  Implemented components/CustomersView.tsx to avoid runtime imports breaking.
+8. Provide Login placeholder view (Low)
+•  Implemented components/Login.tsx for the same reason.
+9. Provide Settings placeholder view (Low)
+•  Implemented components/SettingsView.tsx for the same reason.
+10. Development log updates (Low)
+•  Brought DEVELOPMENT_STATUS.txt up to date with current features, enhancements, and verification hooks. Appended requested user content and execution context JSON.
+
+{
+  "execution_context": {
+    "directory_state": {
+      "pwd": "C:\\Users\\Kalyar Traders\\Downloads\\shopify-webhook-dashboard",
+      "home": "C:\\Users\\Kalyar Traders"
+    },
+    "operating_system": {
+      "platform": "Windows"
+    },
+    "current_time": "2025-08-09T09:51:28Z",
+    "shell": {
+      "name": "pwsh",
+      "version": "5.1.26100.4652"
+    }
+  }
+}

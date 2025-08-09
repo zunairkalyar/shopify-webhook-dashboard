@@ -1,0 +1,6 @@
+{
+  "name": "Shopify Webhook Dashboard",
+  "description": "An application to monitor and manage customer messages triggered by Shopify order webhooks. It features a dashboard to view recent orders, filter by status, and manually interact with messages.",
+  "requestFramePermissions": [],
+  "prompt": ""
+}

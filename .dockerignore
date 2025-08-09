@@ -1,0 +1,26 @@
+# Ignore everything by default
+**/*
+
+# Include only what we need for the backend build context
+!package.json
+!package-lock.json
+!server/**
+!server/*
+!server/*.js
+!server/*.json
+!server/*.sql
+!server/*.sqlite
+!server/*.md
+!server/**/*.js
+!server/**/*.json
+!server/**/*.md
+!vercel.json
+
+# Exclude dev artifacts
+node_modules
+npm-debug.log*
+.DS_Store
+.env*
+wa_auth
+shopify_events.log
+
